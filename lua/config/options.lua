@@ -6,9 +6,10 @@ vim.o.clipboard = "unnamedplus"
 vim.o.title = true
 vim.o.titlestring = "Neovim - %t"
 
-vim.o.undofile = true -- undo still works after reopening
-vim.o.ignorecase = true -- case-insensitive search...
-vim.o.smartcase = true -- ...unless you type a capital
+vim.o.autochdir = true
+vim.o.undofile = true
+vim.o.ignorecase = true
+vim.o.smartcase = true
 vim.o.signcolumn = "yes" -- stops text shifting when errors appear
 vim.o.scrolloff = 8 -- keeps context around the cursor
 
@@ -23,6 +24,17 @@ vim.api.nvim_create_autocmd("BufWritePost", {
 			vim.notify(result.stderr, vim.log.levels.ERROR)
 		end
 		vim.cmd("checktime")
+	end,
+})
+--#endregion
+
+--#region Auto update path""
+vim.api.nvim_create_autocmd("VimEnter", {
+	callback = function()
+		local path = vim.api.nvim_buf_get_name(0)
+		if path ~= "" then
+			vim.fn.chdir(vim.fn.fnamemodify(path, ":p:h"))
+		end
 	end,
 })
 --#endregion
