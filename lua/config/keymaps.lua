@@ -22,4 +22,5 @@ vim.keymap.set("n", "<leader>gg", function()
 end, { desc = "Open lazygit" })
 --#endregion
 
+vim.keymap.set("n", "<leader>cd", "<cmd>cd %:p:h<CR>", { desc = "Set cd to current file." })
 vim.keymap.set("n", "<leader>ve", "<Cmd>edit $MYVIMRC<CR>", { desc = "Edit init.lua" })

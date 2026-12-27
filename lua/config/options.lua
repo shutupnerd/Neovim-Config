@@ -6,6 +6,7 @@ vim.o.clipboard = "unnamedplus"
 vim.o.title = true
 vim.o.titlestring = "Neovim - %t"
 
+vim.g.netrw_keepdir = 0
 vim.o.undofile = true
 vim.o.ignorecase = true
 vim.o.smartcase = true
